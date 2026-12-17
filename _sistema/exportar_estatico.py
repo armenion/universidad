@@ -107,6 +107,7 @@ def main():
     index_html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
     index_html = index_html.replace('href="/static/', 'href="./static/').replace('src="/static/', 'src="./static/')
     (DOCS_DIR / "index.html").write_text(index_html, encoding="utf-8")
+    (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     # Cargar data.json y calcular files_count
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
