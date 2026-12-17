@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Universitario Dual — Horticultura &amp; Ed. Física y Matemática</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-main">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Panel Universitario Dual</h1>
+            <p class="subtitle">Ingeniería Agrícola (Horticultura) &middot; Ed. Física y Matemática</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span class="live-sync-pill" id="live-sync-pill">● Sincronización en vivo</span>
+        </div>
+      </div>
+
+      <!-- Quick Stats Bar -->
+      <section class="stats-bar" aria-label="Resumen rápido">
+        <div class="stat-card stat-pending">
+          <span class="stat-label">Tareas pendientes</span>
+          <strong class="stat-value" id="stat-pending">0</strong>
+          <span class="stat-meta" id="stat-pending-meta">Cargando...</span>
+        </div>
+
+        <div class="stat-card stat-monday" id="stat-monday-card">
+          <span class="stat-label">Cierre Matemática (Lunes 23:59)</span>
+          <strong class="stat-value" id="stat-monday">—</strong>
+          <span class="stat-meta" id="stat-monday-meta">Calculando próximo lunes...</span>
+        </div>
+
+        <div class="stat-card stat-courses">
+          <span class="stat-label">Materias inscritas</span>
+          <strong class="stat-value" id="stat-courses">10</strong>
+          <span class="stat-meta">5 Horticultura &middot; 5 Ed. Física y Mat.</span>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <nav class="tabs-nav" role="tablist" aria-label="Secciones del panel">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tasks">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Resumen &amp; Tareas
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="schedule">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Horario y Estudio
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="courses">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Materias y Apuntes
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="grades">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Notas
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="exercises">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Ejercicios
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="graph">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"/>
+            <circle cx="18" cy="6" r="3"/>
+            <circle cx="12" cy="18" r="3"/>
+            <line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/>
+            <line x1="7.5" y1="8.5" x2="10.8" y2="15.5"/>
+            <line x1="16.5" y1="8.5" x2="13.2" y2="15.5"/>
+          </svg>
+          Grafo
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: Resumen & Tareas -->
+      <section id="tab-tasks" class="tab-panel active" role="tabpanel">
+        <div class="two-col-layout">
+          <!-- Left: Add Task Form -->
+          <aside class="panel-card form-panel">
+            <div class="card-header">
+              <h2>Nueva tarea o entrega</h2>
+              <p>Registra pendientes, prácticas o exámenes de ambas carreras.</p>
+            </div>
+            <form id="task-form" class="stack-form">
+              <div class="field">
+                <label for="task-course">Materia</label>
+                <select id="task-course" required></select>
+                <span class="field-hint" id="math-time-hint" hidden>
+                  Curso asincrónico de Matemática: hora ajustada automáticamente a 23:59.
+                </span>
+              </div>
+
+              <div class="field">
+                <label for="task-title">Título de la tarea</label>
+                <input type="text" id="task-title" placeholder="Ej. Guía de límites y continuidad" required>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="task-type">Tipo</label>
+                  <select id="task-type">
+                    <option value="tarea">Tarea</option>
+                    <option value="practica">Práctica</option>
+                    <option value="examen">Examen / Parcial</option>
+                    <option value="lectura">Lectura</option>
+                    <option value="proyecto">Proyecto</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="task-priority">Prioridad</label>
+                  <select id="task-priority">
+                    <option value="alta">Alta</option>
+                    <option value="media" selected>Media</option>
+                    <option value="baja">Baja</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="task-due-date">Fecha límite</label>
+                  <input type="date" id="task-due-date" required>
+                </div>
+
+                <div class="field">
+                  <label for="task-due-time">Hora límite</label>
+                  <input type="time" id="task-due-time" value="23:59" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="task-notes">Notas / Instrucciones</label>
+                <textarea id="task-notes" rows="2" placeholder="Detalles de entrega, plataforma o rúbrica..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-emerald btn-block">Agregar tarea</button>
+            </form>
+          </aside>
+
+          <!-- Right: Filters & Tasks List -->
+          <div class="panel-card list-panel">
+            <div class="toolbar">
+              <div class="filter-group" aria-label="Filtrar por carrera">
+                <span class="filter-label">Carrera:</span>
+                <div class="pill-group" id="filter-career">
+                  <button type="button" class="pill active" data-career="all">Todas</button>
+                  <button type="button" class="pill pill-emerald" data-career="horticultura">Horticultura</button>
+                  <button type="button" class="pill pill-blue" data-career="matematica">Ed. Física y Matemática</button>
+                </div>
+              </div>
+
+              <div class="filter-group" aria-label="Filtrar por estado">
+                <label for="filter-status" class="filter-label">Estado:</label>
+                <select id="filter-status" class="compact-select">
+                  <option value="all">Todos los estados</option>
+                  <option value="pendiente">Pendiente</option>
+                  <option value="en_progreso">En progreso</option>
+                  <option value="entregada">Entregada</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="list-summary" id="tasks-count-bar"></div>
+            <div id="tasks-list" class="tasks-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Horario y Estudio -->
+      <section id="tab-schedule" class="tab-panel" role="tabpanel" hidden>
+        <div class="schedule-grid">
+          <!-- Saturday Presencial Timeline -->
+          <section class="panel-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="career-badge badge-horticultura">Presencial</span>
+                <span class="mono-tag">09:00 &ndash; 17:05</span>
+              </div>
+              <h2>Horario de Sábados &mdash; Horticultura</h2>
+              <p>Jornada presencial continua con receso de almuerzo de 12:05 a 13:00.</p>
+            </div>
+            <div id="saturday-schedule" class="timeline"></div>
+          </section>
+
+          <!-- Weekly Async Study Blocks -->
+          <section class="panel-card">
+            <div class="card-header">
+              <div class="header-badge-row">
+                <span class="career-badge badge-matematica">Plan Semanal</span>
+                <span class="mono-tag">Lunes &ndash; Domingo</span>
+              </div>
+              <h2>Bloques de Estudio Semanal</h2>
+              <p>Organiza sesiones entre semana para las 5 materias asincrónicas y lecturas del sábado.</p>
+            </div>
+
+            <form id="study-block-form" class="inline-grid-form">
+              <div class="field">
+                <label for="sb-day">Día</label>
+                <select id="sb-day" required>
+                  <option value="Lunes">Lunes</option>
+                  <option value="Martes">Martes</option>
+                  <option value="Miércoles">Miércoles</option>
+                  <option value="Jueves">Jueves</option>
+                  <option value="Viernes">Viernes</option>
+                  <option value="Sábado">Sábado</option>
+                  <option value="Domingo">Domingo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sb-time">Horario</label>
+                <input type="text" id="sb-time" placeholder="19:00 - 21:00" required>
+              </div>
+              <div class="field">
+                <label for="sb-career">Carrera</label>
+                <select id="sb-career" required>
+                  <option value="matematica">Ed. Física y Matemática</option>
+                  <option value="horticultura">Horticultura</option>
+                </select>
+              </div>
+              <div class="field field-span-2">
+                <label for="sb-focus">Enfoque / Materia</label>
+                <input type="text" id="sb-focus" placeholder="Ej. Ejercicios de Cálculo I y Estadística" required>
+              </div>
+              <div class="field field-end">
+                <button type="submit" class="btn btn-blue">Añadir bloque</button>
+              </div>
+            </form>
+
+            <div id="study-blocks-board" class="week-board"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 3: Materias y Apuntes -->
+      <section id="tab-courses" class="tab-panel" role="tabpanel" hidden>
+        <div id="courses-container" class="courses-sections"></div>
+      </section>
+
+      <!-- TAB 4: Notas -->
+      <section id="tab-grades" class="tab-panel" role="tabpanel" hidden>
+        <div class="two-col-layout">
+          <aside class="panel-card form-panel">
+            <div class="card-header">
+              <h2>Registrar evaluación</h2>
+              <p>Agrega parciales, laboratorios, tareas o proyectos con su ponderación (%).</p>
+            </div>
+            <form id="grade-form" class="stack-form">
+              <div class="field">
+                <label for="grade-course">Materia</label>
+                <select id="grade-course" required></select>
+              </div>
+              <div class="field">
+                <label for="grade-title">Evaluación</label>
+                <input type="text" id="grade-title" placeholder="Ej. Primer Parcial / Hoja de trabajo 1" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="grade-weight">Ponderación (%)</label>
+                  <input type="number" id="grade-weight" min="1" max="100" step="0.5" placeholder="20" required>
+                </div>
+                <div class="field">
+                  <label for="grade-max">Nota máxima</label>
+                  <input type="number" id="grade-max" min="1" step="0.5" value="100" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="grade-score">Nota obtenida</label>
+                <input type="number" id="grade-score" min="0" step="0.1" placeholder="85" required>
+              </div>
+              <button type="submit" class="btn btn-emerald btn-block">Guardar calificación</button>
+            </form>
+          </aside>
+
+          <div class="panel-card list-panel">
+            <div class="grades-summary" id="grades-summary"></div>
+            <div id="grades-list" class="grades-courses-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Ejercicios -->
+      <section id="tab-exercises" class="tab-panel" role="tabpanel" hidden>
+        <div class="exercises-layout">
+          <!-- Left Sidebar: Exercise List -->
+          <aside class="panel-card ex-sidebar">
+            <div class="card-header ex-sidebar-head">
+              <div>
+                <h2>Ejercicios</h2>
+                <p>Resoluciones matemáticas paso a paso con animaciones.</p>
+              </div>
+            </div>
+
+            <div class="ex-filters">
+              <div class="field">
+                <label for="ex-filter-course">Curso</label>
+                <select id="ex-filter-course">
+                  <option value="all">Todos los cursos</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="ex-filter-guide">Guía</label>
+                <select id="ex-filter-guide" aria-label="Filtrar por guía">
+                  <option value="all">Todas las guías</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <span class="filter-label">Categoría</span>
+                <div class="pill-group" id="ex-filter-category">
+                  <button type="button" class="pill active" data-category="all">Todas</button>
+                  <button type="button" class="pill pill-blue" data-category="calculo">Cálculo</button>
+                  <button type="button" class="pill pill-emerald" data-category="geometria">Geometría</button>
+                  <button type="button" class="pill pill-amber" data-category="fisica">Física</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="list-summary" id="exercises-count-bar">0 ejercicios</div>
+            <div id="exercises-list" class="exercises-list"></div>
+          </aside>
+
+          <!-- Main Visor Interactivo -->
+          <div class="panel-card ex-viewer-panel">
+            <div id="ex-viewer-empty" class="empty-state ex-empty">
+              Selecciona un ejercicio de la lista o importa una solución en JSON para iniciar el visor paso a paso.
+            </div>
+
+            <div id="ex-viewer" class="ex-viewer" hidden>
+              <header class="ex-viewer-header">
+                <div class="ex-header-top">
+                  <div class="ex-header-badges" id="ex-header-badges"></div>
+                  <div class="ex-final-badge" id="ex-final-badge">
+                    <span class="ex-final-label">Respuesta final:</span>
+                    <strong id="ex-final-value"></strong>
+                  </div>
+                </div>
+                <h2 id="ex-viewer-tema" class="ex-viewer-tema"></h2>
+                <p id="ex-viewer-enunciado" class="ex-viewer-enunciado"></p>
+              </header>
+
+              <div class="ex-stage">
+                <!-- Synchronized SVG Canvas -->
+                <div class="ex-canvas-box">
+                  <svg id="ex-svg-canvas" class="ex-svg-canvas" viewBox="0 0 560 340" role="img" aria-label="Gráfica interactiva del ejercicio"></svg>
+                  <div id="ex-visual-banner" class="ex-visual-banner" hidden></div>
+                </div>
+
+                <!-- Step Card -->
+                <article class="ex-step-card" id="ex-step-card">
+                  <div class="ex-step-progress">
+                    <span class="mono-tag" id="ex-step-counter">Paso 1 de 1</span>
+                    <div class="ex-step-dots" id="ex-step-dots" role="tablist" aria-label="Pasos del ejercicio"></div>
+                  </div>
+                  <h3 id="ex-step-title" class="ex-step-title"></h3>
+                  <p id="ex-step-explanation" class="ex-step-explanation"></p>
+                  <div id="ex-step-formula" class="ex-step-formula"></div>
+                </article>
+              </div>
+
+              <!-- Player Controls -->
+              <div class="ex-player-controls">
+                <div class="ex-controls-group">
+                  <button type="button" id="ex-btn-prev" class="btn btn-ghost">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    Paso anterior
+                  </button>
+                  <button type="button" id="ex-btn-play" class="btn btn-emerald">
+                    <svg id="ex-play-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    <span id="ex-play-label">Reproducir</span>
+                  </button>
+                  <button type="button" id="ex-btn-next" class="btn btn-blue">
+                    Siguiente paso
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                </div>
+                <button type="button" id="ex-btn-restart" class="btn btn-ghost">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"/>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                  </svg>
+                  Reiniciar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: Grafo de Conocimiento -->
+      <section id="tab-graph" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card graph-panel">
+          <div class="graph-toolbar">
+            <div class="filter-group" aria-label="Filtrar grafo por carrera">
+              <span class="filter-label">Carrera:</span>
+              <div class="pill-group" id="graph-filter-career">
+                <button type="button" class="pill active" data-career="all">Todas</button>
+                <button type="button" class="pill pill-emerald" data-career="horticultura">Horticultura</button>
+                <button type="button" class="pill pill-blue" data-career="matematica">Ed. Física y Matemática</button>
+              </div>
+            </div>
+
+            <div class="graph-toolbar-right">
+              <div class="graph-search-box">
+                <input type="search" id="graph-search" placeholder="Buscar nota o tema..." aria-label="Buscar nota o tema en el grafo">
+              </div>
+              <span class="mono-tag graph-stats" id="graph-stats">0 notas &middot; 0 conexiones</span>
+            </div>
+          </div>
+
+          <div class="graph-workspace">
+            <div class="graph-canvas-wrap">
+              <svg id="graph-svg" class="graph-svg" viewBox="0 0 900 520" role="img" aria-label="Grafo interactivo de notas y conexiones"></svg>
+              <div class="graph-legend" aria-hidden="true">
+                <span class="graph-legend-item"><span class="graph-dot is-horticultura"></span>Horticultura</span>
+                <span class="graph-legend-item"><span class="graph-dot is-matematica"></span>Ed. Física y Matemática</span>
+                <span class="graph-legend-hint">Arrastra nodos para reorganizar &middot; Clic para inspeccionar</span>
+              </div>
+            </div>
+
+            <aside class="graph-inspector" id="graph-inspector" aria-live="polite">
+              <div id="graph-inspector-empty" class="empty-state graph-inspector-empty">
+                Haz clic en cualquier nodo del grafo para ver los detalles de la nota, sus conexiones y abrirla en el lector.
+              </div>
+              <div id="graph-inspector-body" class="graph-inspector-body" hidden>
+                <div class="graph-inspector-badges">
+                  <span class="career-badge" id="graph-ins-career">Carrera</span>
+                  <span class="mono-tag" id="graph-ins-course">Curso</span>
+                </div>
+                <h3 id="graph-ins-title" class="graph-ins-title">Título</h3>
+                <p id="graph-ins-path" class="file-path graph-ins-path"></p>
+                <div class="graph-ins-actions">
+                  <button type="button" id="graph-open-note-btn" class="btn btn-primary btn-block">Abrir nota</button>
+                </div>
+                <div class="graph-ins-links-wrap">
+                  <div class="section-row">
+                    <h4>Notas conectadas</h4>
+                    <span class="mono-tag" id="graph-ins-links-count">0</span>
+                  </div>
+                  <div id="graph-ins-links" class="graph-ins-links"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Course Notes & Document Modal -->
+  <div id="course-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-course-title">
+    <div id="course-modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="career-badge" id="modal-career-badge">Carrera</span>
+          <h2 id="modal-course-title">Materia</h2>
+          <p class="modal-subtitle" id="modal-course-meta"></p>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Cerrar ventana">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-list-view" class="modal-list-view">
+          <section class="modal-section">
+            <h3>Crear nuevo documento de estudio (.md)</h3>
+            <form id="create-doc-form" class="doc-form">
+              <input type="hidden" id="doc-course-id">
+              <div class="field">
+                <label for="doc-template">Plantilla</label>
+                <select id="doc-template" required>
+                  <option value="guia">Guía de estudio por tema</option>
+                  <option value="apunte">Apunte de clase</option>
+                  <option value="tarea">Resolución de tarea</option>
+                  <option value="formulas">Banco de fórmulas y conceptos</option>
+                  <option value="practica">Práctica de campo / laboratorio</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="doc-title">Título del documento</label>
+                <input type="text" id="doc-title" placeholder="Ej. Tema 2 - Derivadas parciales" required>
+              </div>
+              <div class="field field-end">
+                <button type="submit" class="btn btn-primary">Crear .md</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="modal-section">
+            <div class="section-row">
+              <h3>Archivos y apuntes en carpeta</h3>
+              <span class="mono-tag" id="modal-files-count">0 archivos</span>
+            </div>
+            <div id="modal-files-list" class="files-list"></div>
+          </section>
+        </div>
+
+        <div id="modal-reader-view" class="modal-reader-view" hidden>
+          <div class="reader-topbar">
+            <button type="button" id="modal-reader-back" class="btn btn-ghost reader-back-btn">
+              &larr; Volver a archivos
+            </button>
+            <div class="reader-file-info">
+              <strong id="modal-reader-title" class="reader-file-title">Archivo</strong>
+              <span id="modal-reader-path" class="file-path"></span>
+            </div>
+          </div>
+          <div id="modal-reader-content" class="reader-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

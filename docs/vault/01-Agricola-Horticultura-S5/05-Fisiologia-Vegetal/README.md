@@ -1,0 +1,20 @@
+# Fisiología Vegetal
+
+- **Carrera:** Lic. en Ingeniería Agrícola con Énfasis en Horticultura (5.º Semestre)
+- **Modalidad / Horario:** Sábado 16:10 - 17:05
+- **Sección:** Sec. 2
+- **Docente:** Mgtr. José Miguel Canales Ramírez
+- **Salón / Plataforma:** Salón F-102
+
+## Archivos de la materia
+- [apuntes.md](./apuntes.md) — Apuntes y resúmenes de clase o módulos
+- [formulas-y-conceptos.md](./formulas-y-conceptos.md) — Banco de fórmulas, leyes y definiciones
+- `practicas-y-tareas/` — Tareas resueltas, guías de estudio y prácticas
+
+## Ponderación / Evaluaciones
+| Evaluación | Ponderación | Nota |
+|---|---|---|
+| Parcial 1 | % | — |
+| Parcial 2 | % | — |
+| Tareas / Prácticas | % | — |
+| Examen Final | % | — |
