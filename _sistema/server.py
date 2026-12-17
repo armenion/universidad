@@ -11,6 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from auto_sync_github import schedule_sync
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 SISTEMA_DIR = BASE_DIR / "_sistema"
 STATIC_DIR = SISTEMA_DIR / "static"
@@ -37,6 +39,7 @@ def save_data(data):
     DATA_FILE.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    schedule_sync()
 
 
 def slugify(text):
@@ -434,6 +437,7 @@ class UniHandler(BaseHTTPRequestHandler):
                 filename = f"{tpl_key}-{slugify(title)}-{uuid.uuid4().hex[:4]}.md"
                 dest = sub_dir / filename
             dest.write_text(content, encoding="utf-8")
+            schedule_sync()
             return self._send_json({"ok": True, "path": str(dest), "name": dest.name})
 
         self.send_error(404)

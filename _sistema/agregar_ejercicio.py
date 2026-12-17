@@ -42,6 +42,11 @@ def main():
 
     data["exercises"] = exercises
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    try:
+        from auto_sync_github import sync_now
+        sync_now()
+    except Exception:
+        pass
     print("OK:", ", ".join(added_ids))
 
 
